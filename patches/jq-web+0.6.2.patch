@@ -1,0 +1,9 @@
+diff --git a/node_modules/jq-web/jq.js b/node_modules/jq-web/jq.js
+--- a/node_modules/jq-web/jq.js
++++ b/node_modules/jq-web/jq.js
+@@ -4615 +4615,4 @@
+-jq = jq().then( module => {
++var extensionRuntime = globalThis.browser?.runtime || globalThis.chrome?.runtime;
++jq = jq(extensionRuntime ? {
++  locateFile: (path) => extensionRuntime.getURL(path),
++} : {}).then( module => {

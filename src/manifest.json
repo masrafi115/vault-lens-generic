@@ -1,0 +1,87 @@
+{
+  "name": "Vault Lens Generic",
+  "{{chrome}}.manifest_version": 3,
+  "{{firefox}}.manifest_version": 2,
+
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["src/content-scripts/content.ts"]
+    }
+  ],
+
+  "icons": {
+    "16": "icon/icon16.png",
+    "32": "icon/icon32.png",
+    "48": "icon/icon48.png",
+    "128": "icon/icon128.png",
+    "512": "icon/icon512.png"
+  },
+
+  "{{chrome}}.action": {
+    "default_icon": {
+      "16": "icon/icon16.png",
+      "32": "icon/icon32.png",
+      "48": "icon/icon48.png",
+      "128": "icon/icon128.png",
+      "512": "icon/icon512.png"
+    },
+    "default_title": "Pin / Unpin Search Results"
+  },
+  
+  "{{firefox}}.browser_action": {
+    "default_icon": {
+      "16": "icon/icon16.png",
+      "32": "icon/icon32.png",
+      "48": "icon/icon48.png",
+      "128": "icon/icon128.png",
+      "512": "icon/icon512.png"
+    },
+    "default_title": "Pin / Unpin Search Results"
+  },
+
+  "{{firefox}}.browser_specific_settings": {
+    "gecko": {
+      "id": "{71efe466-d69c-406e-80ee-9e37634d0c8b}",
+      "strict_min_version": "58.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+
+  "{{chrome}}.web_accessible_resources": [
+    {
+      "resources": ["/style.css", "/icon/*", "/jq.wasm"],
+      "matches": ["https://*/*", "http://*/*"]
+    }
+  ],
+
+  "{{chrome}}.host_permissions": [
+    "<all_urls>"
+  ],
+
+  "{{firefox}}.web_accessible_resources": [
+    "style.css",
+    "icon/icon16.png", 
+    "icon/icon32.png", 
+    "icon/icon48.png", 
+    "icon/icon128.png", 
+    "icon/icon512.png", 
+    "icon/logo.svg",
+    "jq.wasm"
+  ],
+
+  "background": {
+    "{{chrome}}.service_worker": "src/background.ts",
+    "{{firefox}}.scripts": ["src/background.ts"]
+  },
+
+  "permissions": ["tabs", "storage"],
+  "{{firefox}}.permissions": [
+    "tabs",
+    "storage",
+    "<all_urls>"
+  ],
+  "options_page": "src/options/options.html"
+}
